@@ -27,8 +27,8 @@ public class main {
     while (!exit) {
         System.out.println("(1) Attack!");
         System.out.println("(2) Heal");
-        System.out.println("(3) Play a game");
-        System.out.println("(4) Study");
+        System.out.println("(3) Dodge");
+        System.out.println("(4) Train");
         System.out.println("(5) Check stats");
         System.out.println("(6) Quit");
         System.out.println("Enter your choice (1-6)");
@@ -36,23 +36,23 @@ public class main {
         String input = scanner.nextLine().toLowerCase().trim();
 
         if(input.equals("1")){
-            cimon.eat();
+            cimon.attack();
             break;
         }
         if(input.equals("2")){
-            cimon.sleep();
+            cimon.heal();
             break;
         }
         if(input.equals("3")){
-            cimon.game();
+            cimon.dodge();
             break;
         }
         if(input.equals("4")){
-            cimon.study();
+            cimon.train();
             break;
         }
         if(input.equals("5")){
-            cimon.stats();
+            System.out.println(cimon.stats());
             break;
         }
         if(input.equals("6")){
