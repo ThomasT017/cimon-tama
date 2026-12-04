@@ -2,7 +2,8 @@ import java.util.Scanner;
 
 
 public class main {
-    public static void main(String[] args) {
+    public static void main(String[] args) 
+    {
     Scanner scanner = new Scanner(System.in);
 
     System.out.println("Name your Cimon!");
@@ -37,26 +38,27 @@ public class main {
 
         if(input.equals("1")){
             cimon.attack();
-            break;
+            
         }
         if(input.equals("2")){
             cimon.heal();
-            break;
+            
         }
         if(input.equals("3")){
             cimon.dodge();
-            break;
+            
         }
         if(input.equals("4")){
             cimon.train();
-            break;
+            
         }
         if(input.equals("5")){
-            System.out.println(cimon.stats());
-            break;
+            cimon.stats();
+            
         }
         if(input.equals("6")){
-            break;
+            exit = true;
+            System.out.println("You leave the cave like a loser");
         }
             
 
@@ -66,9 +68,6 @@ public class main {
     if(choice.equalsIgnoreCase("N")){
         System.out.println("You leave like a loser");
     }
-
-
-   
-}
+    }
 }
 

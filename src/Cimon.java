@@ -1,69 +1,88 @@
-public class Cimon {
+public class Cimon 
+{
     private String name;
     private int energy;
     private int health;
     private int sanity;
     private int damage;
+    private int MaxHealth;
 
 
-    public Cimon(String name) {
+    public Cimon(String name) 
+    {
         this.name = name;
-        this.energy = 100;
-        this.health = 50;
-        this.sanity = 100;
-        this.damage = 10;
-    }
-
-
-    public int attack() {
-        System.out.println(name + " is attacking!");
-    }
-    public void heal() {
-       System.out.println(name + " is taking a nap");
-       health += 10;
-       if(health > 50){
+        MaxHealth = 50;
         health = 50;
-       }
+        energy = 100;
+        sanity = 100;
+        damage = 10;
+    }
 
-    }
-    public void dodge() {
-        System.out.println(name + " is dodging!");
-    }
-    public int train() {
-        System.out.println(name + " is training!");
-        damage += 5;
-        sanity -= 5;
-        return damage;
-    
-       
-    }
-    public int getDamage() {
-        System.out.println(name + " is training!");
+
+    public int getDamage() 
+    {
         return damage;
        
     }
-    public int getSanity() {
-        System.out.println(name + " is training!");
+    public int getSanity() 
+    {
         return sanity;
        
-    }
-    public String getName()
-    {
-        return name;
     }
     public int getHealth()
     {
         return health;
     }
-       
+    public int getEnergy()
+    {
+        return energy;
     }
     public String stats() {
         return name + "'s STATS" +
                 "Health = " + health + "\n" +
                 "Attack DMG = " + damage + "\n" +
-                "Sanity = " + sanity;
+                "Sanity = " + sanity + "\n" +
+                "Energy = " + energy + "\n";
        
     }
+    public void takeDamage(int amount)
+    {
+        health -= amount;
+        if (health < 0)
+        {
+            health = 0;
+        }
+    }
+
+    // Action methods
+    public void attack() 
+    {
+        System.out.println(name + " is attacking!");
+    }
+    public void heal() 
+    {
+       System.out.println(name + " Got away and drank a health potion");
+       health += 10;
+       if(health > MaxHealth){
+        health = MaxHealth;
+       }
+
+    }
+    public void dodge() 
+    {
+        System.out.println(name + " is dodging!");
+    }
+    public void train() 
+    {
+        damage += 5;
+        sanity -= 5;
+    }
+       
+    
+}
+    
+
+
 
 
 
