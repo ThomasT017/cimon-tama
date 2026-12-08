@@ -11,6 +11,7 @@ public class main {
     String name = scanner.nextLine();
 
     Cimon cimon = new Cimon(name);
+    Boss boss = new Boss("Vorgaloth", 100);
 
     System.out.println("Meet your new Cimon, " + name + "!");
 
@@ -25,7 +26,9 @@ public class main {
         System.out.println("You wipe the suffocating dust from your eyes, from the rocks appears Vorgaloth, the Dread-Maw");
         System.out.println("What is your first move?");
          boolean exit = false;
-    while (!exit) {
+    while (!exit && !boss.isDefeated()) {
+        GameUtils.pause(2000);
+        System.out.println("\n" + "Boss Health: " + boss.getHp());
         System.out.println("(1) Attack!");
         System.out.println("(2) Heal");
         System.out.println("(3) Dodge");
@@ -37,10 +40,10 @@ public class main {
         String input = scanner.nextLine().toLowerCase().trim();
 
         if(input.equals("1")){
-            cimon.attack();
+            cimon.attack(boss);
             
         }
-        if(input.equals("2")){
+        else if(input.equals("2")){
             cimon.heal();
             
         }
@@ -53,13 +56,14 @@ public class main {
             
         }
         if(input.equals("5")){
-            cimon.stats();
+            System.out.println(cimon.stats());
             
         }
         if(input.equals("6")){
             exit = true;
             System.out.println("You leave the cave like a loser");
         }
+    
             
 
     }
@@ -67,6 +71,9 @@ public class main {
     }
     if(choice.equalsIgnoreCase("N")){
         System.out.println("You leave like a loser");
+    }
+    if(boss.isDefeated()) {
+        System.out.println("Congratuations! You defeated Vorgaloth!");
     }
     }
 }

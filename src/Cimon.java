@@ -38,7 +38,7 @@ public class Cimon
         return energy;
     }
     public String stats() {
-        return name + "'s STATS" +
+        return name + "'s STATS" + "\n" +
                 "Health = " + health + "\n" +
                 "Attack DMG = " + damage + "\n" +
                 "Sanity = " + sanity + "\n" +
@@ -53,11 +53,17 @@ public class Cimon
             health = 0;
         }
     }
+    public void spendEnergy(int amount)
+    {
+        energy -= amount;
+    }
 
     // Action methods
-    public void attack() 
+    public void attack(Boss boss) 
     {
         System.out.println(name + " is attacking!");
+        boss.takeDamage(damage);
+
     }
     public void heal() 
     {
@@ -71,6 +77,7 @@ public class Cimon
     public void dodge() 
     {
         System.out.println(name + " is dodging!");
+        spendEnergy(10);
     }
     public void train() 
     {
