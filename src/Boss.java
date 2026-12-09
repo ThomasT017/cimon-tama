@@ -24,6 +24,9 @@ public class Boss {
     public boolean isDefeated() {
         return hp <= 0;
     }
+    public void BossTurn() {
+        System.out.println("The Boss is about to make its move");
+    }
 } 
     
 
