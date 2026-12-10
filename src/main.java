@@ -8,7 +8,7 @@ public class main {
 
     System.out.println("Name your Cimon!");
 
-    String name = scanner.nextLine();
+    String name = scanner.nextLine().toUpperCase();
 
     Cimon cimon = new Cimon(name);
     Boss boss = new Boss("Vorgaloth", 100);

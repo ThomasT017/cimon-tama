@@ -22,6 +22,7 @@ public class EnterCave {
 
         if(input.equals("1")){
             cimon.attack(boss);
+            boss.BossTurn();
             
         }
         else if(input.equals("2")){
