@@ -59,17 +59,18 @@ public class Boss {
         return hp <= 0;
     }
 
-    public void BossTurn() {
+    public void BossTurn(Cimon cimon) {
         System.out.println("\n" + name + " is about to make its move");
 
         Random random = new Random();
 
-        int choice = random.nextInt(1, 2);
+        int choice = random.nextInt(1, 3);
 
         if(choice == 1){
             GameUtils.pause(1000);
             System.out.println(name + " is attacking!");
             dodged = false;
+            attack(cimon);
         }
         else if(choice == 2){
             GameUtils.pause(1000);

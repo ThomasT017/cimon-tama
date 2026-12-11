@@ -23,11 +23,11 @@ public class EnterCave {
         if(input.equals("1")){
             System.out.println("You chose to attack!");
             GameUtils.pause(1000);
-            boss.BossTurn();
+            boss.BossTurn(cimon);
             GameUtils.pause(1000);
             cimon.attack(boss);
             GameUtils.pause(1000);
-            boss.attack(cimon);
+            
         }
         else if(input.equals("2")){
             cimon.heal();
