@@ -11,7 +11,7 @@ public class EnterCave {
         GameUtils.pause(2000);
         System.out.println("\n" + "Boss Health: " + boss.getHp() + "                            " + cimon.getName() + "'s STATS");
         System.out.println("(1) Attack!                                Health = " + cimon.getHealth() + " / " + cimon.getMaxHealth());
-        System.out.println("(2) Heal                                   Attack DMG = " + cimon.getDamage());
+        System.out.println("(2) Heal                                   Base Attack DMG = " + cimon.getDamage());
         System.out.println("(3) Dodge                                  Energy = " + cimon.getEnergy());
         System.out.println("(4) Train                                  HP Potions = " + cimon.getNumPotions());
         System.out.println("(5) Rest");

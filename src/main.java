@@ -33,7 +33,7 @@ public class main {
 
     }
     if (boss.isDefeated()) {
-        System.out.println("Congratuations! You defeated Vorgaloth!");
+        System.out.println("Congratuations! You defeated " + boss.getName());
     }
     else if (cimon.getHealth() <= 0) {
         System.out.println("Cimon has run out of health");

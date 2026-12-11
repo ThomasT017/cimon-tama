@@ -27,7 +27,7 @@ public class Cimon
         health = 50;
         MaxEnergy = 100;
         energy = 100;
-        damage = 10;
+        damage = 5;
         this.dodged = false;
         NumOfPotions = 4;
         
@@ -40,7 +40,7 @@ public class Cimon
         health = 25;
         MaxEnergy = 50;
         energy = 50;
-        damage = damage;
+        this.damage = damage;
         this.dodged = true;
         NumOfPotions = 4;
         
@@ -98,6 +98,10 @@ public class Cimon
 
     public void spendEnergy(int amount) {
         energy -= amount;
+
+        if(energy < 0) {
+            energy =0;
+        }
     }
 
 // ----------------------ACTION METHODS-----------------------
@@ -105,20 +109,20 @@ public class Cimon
     {
         Random random = new Random();
 
-        int damage = random.nextInt(11);
+        int attackDamage = damage + random.nextInt(6);
 
         if(boss.getDodged() == false) {
-            if(damage < 3 && damage > 0) {
-            System.out.println("\n" + name + " barely grazed him and deals " + damage + " damage!");
-            boss.takeDamage(damage);
+            if(attackDamage < 3 && attackDamage > 0) {
+            System.out.println("\n" + name + " barely grazed him and deals " + attackDamage + " damage!");
+            boss.takeDamage(attackDamage);
             }
-            else if(damage == 0) {
+            else if(attackDamage == 0) {
             System.out.println("You missed!");
-            boss.takeDamage(damage);
+            boss.takeDamage(attackDamage);
             }
             else {
-            System.out.println("\n" + name + " deals " + damage + " Damage!");
-            boss.takeDamage(damage);
+            System.out.println("\n" + name + " deals " + attackDamage + " Damage!");
+            boss.takeDamage(attackDamage);
             } 
 
             }
@@ -129,8 +133,19 @@ public class Cimon
 
     public void heal() 
     {
+        if(NumOfPotions <= 0) {
+            System.out.println("You have no potions left!");
+            return;
+        }
+        if(health == MaxHealth) {
+            System.out.println(name + " already has full health!");
+            return;
+        }
+
        System.out.println(name + " Got away and drank a health potion");
-       health += 10;
+
+       health += 20;
+
        if(health > MaxHealth){
         health = MaxHealth;
        }
@@ -147,11 +162,14 @@ public class Cimon
 
     public void train() 
     {
-        //int energy = new random.nextInt()
-        //damage += ;
+        System.out.println(name + " chooses to train");
+        Random random = new Random();
+        int energy = random.nextInt(4);
+        spendEnergy(10);
+        damage += 1;
     }
     public void rest() {
-        System.out.println("You decide to let " + name + "rest");
+        System.out.println("You decide to let " + name + " rest");
         energy += 10;
 
         if (energy > MaxEnergy) {
