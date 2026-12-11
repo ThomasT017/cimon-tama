@@ -41,7 +41,7 @@ public class Cimon
         MaxEnergy = 50;
         energy = 50;
         damage = damage;
-        this.dodged = dodged;
+        this.dodged = true;
         NumOfPotions = 4;
         
     }
