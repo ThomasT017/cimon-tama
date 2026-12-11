@@ -32,6 +32,19 @@ public class Cimon
         NumOfPotions = 4;
         
     }
+    
+    public Cimon(String name, int damage) 
+    {
+        this.name = name;
+        MaxHealth = 25;
+        health = 25;
+        MaxEnergy = 50;
+        energy = 50;
+        damage = damage;
+        this.dodged = dodged;
+        NumOfPotions = 4;
+        
+    }
 
     public int getDamage() {
         return damage;
