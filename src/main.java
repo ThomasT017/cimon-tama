@@ -11,7 +11,7 @@ public class main {
     String name = scanner.nextLine().toUpperCase();
 
     Cimon cimon = new Cimon(name);
-    Boss boss = new Boss("Vorgaloth", 100);
+    Boss boss = new Boss("dr doofensmirtz", 100);
 
     System.out.println("Meet your new Cimon, " + name + "!");
 
@@ -34,6 +34,9 @@ public class main {
     }
     if (boss.isDefeated()) {
         System.out.println("Congratuations! You defeated Vorgaloth!");
+    }
+    else if (cimon.getHealth() <= 0) {
+        System.out.println("Cimon has run out of health");
     }
     }
 }

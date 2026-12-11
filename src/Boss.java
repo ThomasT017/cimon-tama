@@ -12,47 +12,68 @@ public class Boss {
         this.hp = maxHp;
         this.dodged = false;
     }
+// ----------------------GETTER METHODS-----------------------
+    public int getHp() {
+        return hp;
+    }
 
+    public boolean getDodged() {
+        return dodged;
+    }
+    public String getName() {
+        return name;
+    }
+// ----------------------EFFECT METHODS-----------------------
     public void takeDamage(int amount) {
         if (amount < 0) {
             return;
         }
         hp = Math.max(0, hp - amount);
-        System.out.println(name + " takes " + amount + " damage! HP: " + hp + "/" + maxHp);
+        System.out.println("\n" + name + " takes " + amount + " damage! HP: " + hp + "/" + maxHp);
     }
-
-    public int getHp() {
-        return hp;
-    }
-    public boolean getDodged() {
-        return dodged;
-    }
+// ----------------------ACTION METHODS-----------------------
     public void attack(Cimon cimon) {
+        System.out.println(name + " goes to attack");
+        GameUtils.pause(1000);
 
         Random random = new Random();
 
         int damage = random.nextInt(11);
 
-        System.out.println(name + "Attacks" + cimon.getName() + "for" + damage + "damage!");
-
-        cimon.takeDamage(damage);
+       if(cimon.getDodged() == false) {
+            if(damage == 0) {
+                System.out.println("\n" + name + " Missed!");
+            }
+            else {
+                System.out.println(name + " Attacks " + cimon.getName() + " for " + damage + " damage!");
+                cimon.takeDamage(damage);
+            }
+         
+       }
+       else {
+        System.out.println(cimon.getName() + " dodged the attack!");
+       }
     }
 
     public boolean isDefeated() {
         return hp <= 0;
     }
+
     public void BossTurn() {
-        System.out.println("\n" + "The Boss is about to make its move");
+        System.out.println("\n" + name + " is about to make its move");
 
         Random random = new Random();
 
-        int choice = random.nextInt(5);
+        int choice = random.nextInt(1, 2);
 
         if(choice == 1){
-            System.out.println("The Boss is attacking!");
+            GameUtils.pause(1000);
+            System.out.println(name + " is attacking!");
+            dodged = false;
         }
         else if(choice == 2){
-            System.out.println("The Boss is dodging");
+            GameUtils.pause(1000);
+            System.out.println("\n" + name + " is dodging");
             dodged = true;
         }
     }
